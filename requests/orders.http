@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:8080/api/orders
+
+### Create an order
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "customerName": "Adeola",
+  "productName": "Laptop",
+  "quantity": 2,
+  "price": 999.99
+}
+
+### Get paginated orders
+GET {{baseUrl}}?page=0&size=20&sort=createdAt,desc
+
+### Get one order
+GET {{baseUrl}}/1
+
+### Update an order
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "customerName": "Adeola",
+  "productName": "Laptop Pro",
+  "quantity": 2,
+  "price": 1299.99
+}
+
+### Process an order
+PUT {{baseUrl}}/1/process
+
+### Delete an order
+DELETE {{baseUrl}}/1
